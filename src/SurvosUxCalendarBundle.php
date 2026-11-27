@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Survos\UxCalendarBundle;
 
 use Survos\Kit\AbstractUxBundle;
+use Survos\Kit\Routing\ConfigurableRoutesInterface;
+use Survos\Kit\Traits\HasConfigurableRoutes;
 use Survos\UxCalendarBundle\Components\FullCalendarComponent;
 use Survos\UxCalendarBundle\Contract\EventSourceInterface;
 use Survos\UxCalendarBundle\Controller\CalendarFeedController;
@@ -19,13 +21,17 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 use function Symfony\Component\DependencyInjection\Loader\Configurator\tagged_iterator;
 
 // Symfony\Component\HttpKernel\Bundle\Bundle <-- Flex auto-registration marker (see Survos\Kit\AbstractSurvosBundle)
-class SurvosUxCalendarBundle extends AbstractUxBundle
+class SurvosUxCalendarBundle extends AbstractUxBundle implements ConfigurableRoutesInterface
 {
+    use HasConfigurableRoutes;
+
     /**
      * @param array<mixed> $config
      */
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        parent::loadExtension($config, $container, $builder);
+
         $builder->register(FullCalendarComponent::class)
             ->setAutowired(true)
             ->setAutoconfigured(true)
@@ -70,6 +76,7 @@ class SurvosUxCalendarBundle extends AbstractUxBundle
 
     public function configure(DefinitionConfigurator $definition): void
     {
+        $this->addRouteOptions($definition->rootNode()->children(), '');
         $definition->rootNode()
             ->children()
                 ->scalarNode('stimulus_controller')

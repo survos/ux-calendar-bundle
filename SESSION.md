@@ -49,7 +49,7 @@ Added the bundle-side JSON feed path so the frontend has a real endpoint:
 
 - Registry: `src/Service/EventSourceRegistry.php`
 - Controller: `src/Controller/CalendarFeedController.php`
-- Routes: `config/routes.yaml`
+- Routes: `HasConfigurableRoutes` (`survos_ux_calendar.route_prefix`)
 
 Current route:
 
